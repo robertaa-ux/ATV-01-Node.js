@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>The Boys</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+    background: linear-gradient(135deg, #000000, #1a0000, #330000);
+    color: white;
+    min-height: 100vh;
+    }
+
+    .card-custom {
+      background-color: #1a1a1a;
+      border: 1px solid #ff2e2e;
+      border-radius: 15px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .card-custom:hover {
+      transform: scale(1.03);
+    }
+
+    .img-custom {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+
+  <h1 class="text-danger text-center mb-5">Universo The Boys 🩸</h1>
+
+  <div class="row">
+
+    <!-- SÉRIE -->
+    <div class="col-md-6 mb-4">
+      <div class="card-custom text-center">
+
+        <img src="../images/theboys-serie.png"  class="img-custom">
+
+        <h2 class="text-danger">A Série</h2>
+
+        <p>
+          The Boys é uma série que mostra um mundo onde super-heróis são corrompidos
+          pelo poder e pela fama. Ao invés de salvarem o mundo, muitos abusam de suas habilidades.
+        </p>
+
+        <p><strong>Estreia:</strong> 26 de julho de 2019</p>
+        <p><strong>Plataforma:</strong> Amazon Prime Video</p>
+
+      </div>
+    </div>
+
+    <!-- QUADRINHOS -->
+    <div class="col-md-6 mb-4">
+      <div class="card-custom text-center">
+
+        <img src="../images/theboys-hq.png" class="img-custom">
+
+        <h2 class="text-danger">Os Quadrinhos</h2>
+
+        <p>
+          The Boys começou como uma série de quadrinhos criada por Garth Ennis.
+          A história original é ainda mais sombria e violenta que a adaptação da TV.
+        </p>
+
+        <p><strong>Criador:</strong> Garth Ennis</p>
+        <p><strong>Lançamento:</strong> 2006</p>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>
