@@ -1,12 +1,34 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<style>
+  .meu-link-retangulo {
+    color: white !important;       /* Cor do texto */
+    text-decoration: none;         /* Tira o sublinhado feio do link */
+    
+    border: 2px solid #bd0f0f;     /* 1. Cria o retângulo vermelho */
+    padding: 8px 16px;             /* 2. Dá espaço interno (cima/baixo e lados) */
+    border-radius: 5px;            /* 3. Arredonda de leve os cantos */
+    
+    transition: 0.3s;              /* 4. Faz o efeito do mouse ser suave */
+  }
+
+  /* O que acontece quando passo o mouse por cima (Hover) */
+  .meu-link-retangulo:hover {
+    background-color: #bd0f0f;     /* O retângulo se preenche de vermelho */
+    color: black !important;       /* O texto vira preto para dar destaque */
+  }
+</style>
+
+<!-- <a class="meu-link-retangulo" href="/feed">Feed</a>
+<a class="meu-link-retangulo" href="/personagens">Cadastrar</a> -->
+
+ <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container-fluid">
     <a class="navbar-brand text-danger fw-bold" href="/">THE BOYS 🩸</a>
 
     <div>
-      <a class="nav-link d-inline text-white" href="/">Início</a>
-      <a class="nav-link d-inline text-white" href="/perfil">Perfil</a>
-      <a class="nav-link d-inline text-white" href="/personagens">Personagens</a>
-      <a class="nav-link d-inline text-white" href="/temporadas">Temporadas</a>
+      <a class="meu-link-retangulo" href="/">Início</a>
+      <a class="meu-link-retangulo" href="/perfil">Perfil</a>
+      <a class="meu-link-retangulo" href="/feed">Personagens</a>
+      <a class="meu-link-retangulo" href="/temporadas">Temporadas</a>
     </div>
   </div>
-</nav>
+</nav> 

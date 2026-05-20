@@ -1,64 +1,230 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Personagens</title>
+<%- include ('partials/header.ejs') %>
+<%- include('partials/navbar.ejs') %>
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Importando uma fonte que lembra pichação/stencil de impacto */
+  @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rubik+Mono+One&display=swap');
 
-  <style>
-    body {
-    background: linear-gradient(135deg, #000000, #1a0000, #330000);
-    color: white;
-    min-height: 100vh;
-    }
+  .vought-container {
+    background: #0b0c10; /* Fundo grafite bem escuro, quase preto */
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #bd0f0f; /* Detalhe lateral em vermelho sangue */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
 
-    .personagem-img {
-      width: 220px;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #ff2e2e;
-    }
-  </style>
-</head>
+  .the-boys-title {
+    font-family: 'Permanent Marker', 'Arial Black', sans-serif;
+    font-size: 3.5rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Efeito de sombra que imita spray/sangue borrado */
+    text-shadow: 
+      2px 2px 0px #bd0f0f, 
+      -2px -2px 0px #bd0f0f, 
+      4px 4px 10px rgba(189, 15, 15, 0.8);
+    display: inline-block;
+    transform: rotate(-1.5deg); /* Levemente torto para dar o ar de pichação de rua */
+  }
 
-<body>
+  /* Estilização da Tabela The Boys */
+  .the-boys-table {
+    background-color: #121212 !important; /* Fundo grafite escuro */
+    color: #ffffff !important;
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+  }
 
-<%- include('partials/navbar') %>
+  /* Estilo do Cabeçalho da Tabela */
+  .the-boys-table thead {
+    background-color: #bd0f0f; /* Vermelho sangue no topo */
+    color: #ffffff;
+    font-family: 'Oswald', 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
 
-<div class="container mt-5 text-center">
+  .the-boys-table th {
+    border-bottom: 3px solid #000000 !important;
+    padding: 12px !important;
+  }
 
-  <h1 class="text-danger mb-5">Personagens</h1>
+  /* Linhas da Tabela */
+  .the-boys-table tbody tr {
+    background-color: #16171a !important;
+    transition: all 0.3s ease;
+  }
 
-  <div class="row justify-content-center">
+  /* Linhas alternadas (Efeito zebrado discreto) */
+  .the-boys-table tbody tr:nth-of-type(odd) {
+    background-color: #1c1d22 !important;
+  }
 
-    <% if (personagens && personagens.length > 0) { %>
+  /* Efeito ao passar o mouse por cima da linha */
+  .the-boys-table tbody tr:hover {
+    background-color: #25272e !important;
+    box-shadow: inset 5px 0 0 #bd0f0f; /* Cria uma linha vermelha na esquerda ao passar o mouse */
+    transform: scale(1.005);
+  }
 
-      <% personagens.forEach(p => { %>
+  .the-boys-table td {
+    padding: 15px !important;
+    border-color: #2a2a2a !important;
+    vertical-align: middle;
+  }
 
-        <div class="col-md-4 mb-5">
+  /* Estilização dos Links/Botões de Ação */
+  .btn-edit-boys {
+    color: #ffc107 !important; /* Amarelo de alerta */
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+  .btn-edit-boys:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px #ffc107;
+  }
 
-          <img src="<%= p.imagem %>" class="personagem-img">
+  .btn-delete-boys {
+    color: #ff3333 !important; /* Vermelho vibrante */
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+  .btn-delete-boys:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px #ff3333;
+  }
+</style>
 
-          <h3 class="mt-3"><%= p.nome %></h3>
-
-          <p><%= p.descricao %></p>
-
+<div class="container mt-4">
+  <div class="card vought-container text-white"> 
+    <div class="card-header border-0 bg-transparent">
+      <h1 class="the-boys-title">Personagens</h1>
+    </div>
+    <div class="card-body">
+      
+      <form method="POST" action="/personagens/new" enctype="multipart/form-data">
+        
+        <div class="form-group mb-3">
+          <label for="nome">Nome do Personagem: </label>
+          <input type="text" name="nome" id="nome" placeholder="Ex: Capitão Pátria" class="form-control" required>
         </div>
 
-      <% }) %>
+        <label class="mt-2 d-block" style="font-weight: bold;">Temporadas que participou: </label>
+        
+        <div class="d-flex flex-wrap gap-3 mt-2 mb-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="temporadas[]" value="1ª Temporada" id="temp1">
+            <label class="form-check-label text-white" for="temp1">1ª Temporada</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="temporadas[]" value="2ª Temporada" id="temp2">
+            <label class="form-check-label text-white" for="temp2">2ª Temporada</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="temporadas[]" value="3ª Temporada" id="temp3">
+            <label class="form-check-label text-white" for="temp3">3ª Temporada</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="temporadas[]" value="4ª Temporada" id="temp4">
+            <label class="form-check-label text-white" for="temp4">4ª Temporada</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="temporadas[]" value="5ª Temporada" id="temp5">
+            <label class="form-check-label text-white" for="temp5">5ª Temporada</label>
+          </div>
+        </div>
 
-    <% } else { %>
-
-      <p>Erro ao carregar personagens</p>
-
-    <% } %>
-
+        <div class="form-group mb-3">
+          <label for="descricao">Descrição do Personagem: </label>
+          <input type="text" name="descricao" id="descricao" placeholder="Ex: Personagem pipipopo..." class="form-control" required>
+        </div>
+        
+        <div class="form-group mb-3">
+          <label for="imagem" style="font-weight: bold; color: #fff;">Foto do Alvo (Arquivo):</label>
+          <input type="file" name="imagem" id="imagem" class="form-control bg-dark text-white border-secondary" accept="image/*" onchange="previewImagem(event)">
+          
+          <div class="mt-3" id="containerPreview" style="display: none;">
+            <p class="text-danger small mb-1" style="font-family: 'Oswald', sans-serif;">Pré-visualização do Alvo:</p>
+            <img id="imgPreview" src="#" alt="Preview" class="img-thumbnail" style="max-height: 180px; border: 2px solid #bd0f0f; background-color: #121212;">
+          </div>
+        </div>
+        
+        <br>
+        <button type="submit" class="btn btn-success">Cadastrar</button>
+      </form>
+    </div>
   </div>
-
 </div>
 
-<%- include('partials/footer') %>
+<br>
 
-</body>
-</html>
+<div class="container mb-5">
+  <div class="card bg-dark text-white border-secondary">
+    <div class="card-header border-0 bg-transparent">
+      <h1 class="the-boys-title">Lista de Personagens</h1>
+    </div>
+    <div class="card-body p-0"> 
+     <table class="table table-dark table-hover align-middle mb-0">
+  <thead>
+    <tr style="border-bottom: 2px solid #bd0f0f;">
+      <th style="color: #ff8888; font-family: 'Oswald', sans-serif; padding: 12px;">Nome</th>
+      <th style="color: #ff8888; font-family: 'Oswald', sans-serif; padding: 12px;">Temporadas</th>
+      <th style="color: #ff8888; font-family: 'Oswald', sans-serif; padding: 12px;">Descrição</th>
+      <th style="color: #ff8888; font-family: 'Oswald', sans-serif; padding: 12px; text-align: center; width: 150px;">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% personagens.forEach(personagem => { %>
+      <tr style="border-bottom: 1px solid #23272a;">
+        <td style="font-weight: bold; color: #ffffff; padding: 15px;"><%= personagem.nome %></td>
+        
+        <td style="padding: 15px;">
+          <span class="badge bg-danger text-white"><%= personagem.temporadas %></span>
+        </td>
+        
+        <td style=" color: #b3b3b3; padding: 15px; max-width: 300px; word-wrap: break-word;">
+          <%= personagem.descricao %>
+        </td>
+        
+        <td style="padding: 15px; text-align: center;">
+          <div class="d-flex justify-content-center gap-3">
+            <a class="btn-edit-boys" href="/personagens/edit/<%= personagem.id %>">Editar</a>
+            <a class="btn-delete-boys" href="/personagens/delete/<%= personagem.id %>" onclick="return confirm('Deseja realmente eliminar este alvo da lista?')">Excluir</a>
+          </div>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Usamos window.onload para garantir que o script só execute após a página carregar 100%
+  window.onload = function() {
+    const input = document.getElementById('inputImagem');
+    
+    if (input) {
+      input.addEventListener('change', function(event) {
+        const arquivo = event.target.files[0];
+        const area = document.getElementById('areaPreview'); // o ID da div do preview
+        const displayImagem = document.getElementById('fotoPreview'); // o ID da tag img
+
+        if (arquivo && area && displayImagem) {
+          const urlLocal = URL.createObjectURL(arquivo);
+          displayImagem.src = urlLocal;
+          area.style.setProperty("display", "block", "important"); // Força o display block no CSS
+        }
+      });
+    }
+  };
+</script>
+<%- include('partials/footer.ejs') %>
